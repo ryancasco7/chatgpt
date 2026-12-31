@@ -76,7 +76,11 @@ export default function Home() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/chat", {
+      const apiUrl = process.env.NEXT_PUBLIC_CHAT_API_URL;
+      if (!apiUrl) {
+        throw new Error("The website is published, but the AI backend is not connected yet. A secure Cloudflare Worker endpoint is needed.");
+      }
+      const response = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages })
